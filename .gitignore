@@ -9,3 +9,4 @@ keys/
 .venv/
 __pycache__/
 airflow/logs/
+*.zip
