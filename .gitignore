@@ -1,0 +1,11 @@
+.env
+*.tfstate
+*.tfstate.*
+.terraform/ 
+*.tfvars
+!*.tfvars.example
+keys/
+*-key.json
+.venv/
+__pycache__/
+airflow/logs/
