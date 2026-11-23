@@ -37,7 +37,7 @@ variable "weather_location" {
   type        = string
   default     = "london"
   description = "Place name passed to the weather API"
-  
+
   validation {
     condition     = length(trimspace(var.weather_location)) > 0
     error_message = "weather_location must not be empty."
