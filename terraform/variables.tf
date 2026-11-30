@@ -49,3 +49,26 @@ variable "ingest_schedule" {
   default     = "*/10 * * * *"
   description = "Cron schedule (UTC) for the ingestion job"
 }
+
+
+
+
+variable "bq_dataset_id" {
+  type        = string
+  default     = "weather_gold"
+  description = "BigQuery dataset for the gold layer"
+  validation {
+    condition     = can(regex("^[A-Za-z0-9_]+$", var.bq_dataset_id)) && length(var.bq_dataset_id) <= 1024
+    error_message = "Dataset IDs must be 1–1024 characters and contain only letters, digits, and underscores."
+  }
+}
+
+
+variable "operator_email" {
+  type        = string
+  description = "Your Google account email (allowed to impersonate the Airflow service account)"
+  validation {
+    condition     = can(regex("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", var.operator_email))
+    error_message = "operator_email must look like an email address."
+  }
+}
