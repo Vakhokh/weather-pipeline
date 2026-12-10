@@ -166,3 +166,21 @@ def test_csv_header_and_blank_nulls():
     lines = t.rows_to_csv(rows).splitlines()
     assert lines[0].split(",") == t.COLUMNS
     assert lines[1].endswith(",5.0,,,,")
+
+
+
+
+def test_output_prefixes_mirror_the_source_layout():
+    src = "bronze/weather/realtime/london/2026/11/20/10/"
+    assert t.derive_output_prefix(src, "silver") == "silver/weather/realtime/london/2026/11/20/10/"
+    assert t.derive_output_prefix(src, "rejected") == "rejected/weather/realtime/london/2026/11/20/10/"
+
+
+@pytest.mark.parametrize("bad", ["silver/x/", "weather/realtime/", ""])
+def test_output_prefix_refuses_non_bronze_sources(bad):
+    with pytest.raises(ValueError):
+        t.derive_output_prefix(bad, "silver")
+
+
+def test_run_stamp_is_utc_and_sortable():
+    assert t.run_stamp(INGESTED) == "20261120T110000Z"

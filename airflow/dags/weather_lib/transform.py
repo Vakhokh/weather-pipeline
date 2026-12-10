@@ -157,3 +157,21 @@ def rows_to_csv(rows) -> str:
     writer.writeheader()
     writer.writerows(rows)
     return buf.getvalue()
+
+
+
+
+def run_stamp(dt: datetime) -> str:
+    """20261120T110000Z, used in output file names."""
+    return dt.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+
+
+def derive_output_prefix(source_prefix: str, layer: str) -> str:
+    """bronze/weather/realtime/london/2026/11/20/10/ -> silver/weather/.../10/"""
+    if layer not in ("silver", "rejected"):
+        raise ValueError(f"unknown layer {layer!r}")
+    if not source_prefix.startswith("bronze/"):
+        raise ValueError(f"source prefix must start with bronze/, got {source_prefix!r}")
+    if not source_prefix.endswith("/"):
+        source_prefix += "/"
+    return f"{layer}/{source_prefix[len('bronze/'):]}"
