@@ -11,3 +11,8 @@ __pycache__/
 airflow/logs/
 *.zip
 tests/fixtures/bronze/
+
+airflow/.env
+airflow/config/
+airflow/plugins/
+
