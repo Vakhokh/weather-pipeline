@@ -31,3 +31,21 @@ variable "force_destroy" {
   default     = false
   description = "Allow deleting the bucket with files in it. Keep false except at cleanup."
 }
+
+
+variable "weather_location" {
+  type        = string
+  default     = "london"
+  description = "Place name passed to the weather API"
+
+  validation {
+    condition     = length(trimspace(var.weather_location)) > 0
+    error_message = "weather_location must not be empty."
+  }
+}
+
+variable "ingest_schedule" {
+  type        = string
+  default     = "*/10 * * * *"
+  description = "Cron schedule (UTC) for the ingestion job"
+}
