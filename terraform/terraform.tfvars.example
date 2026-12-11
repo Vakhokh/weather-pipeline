@@ -1,2 +1,3 @@
 project_id = "your-project-id"
 owner      = "yourname"
+operator_email = "your-actual-gcp-email@gmail.com"
